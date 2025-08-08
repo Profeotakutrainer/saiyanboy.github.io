@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sebastián Araya - Personal Trainer</title>
+    
+    <!-- PDF Generation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #000000 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(255, 0, 0, 0.2), 0 0 40px rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #ff0000;
+        }
+
+        .page {
+            min-height: 100vh;
+            padding: 40px;
+            position: relative;
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-1 {
+            background: linear-gradient(135deg, #000000, #1a1a1a, #ff0000, #8b0000);
+            background-size: 400% 400%;
+            animation: gradientShift 6s ease infinite;
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-1::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 0, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .dragon-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #333333, #000000);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 4px 8px rgba(255, 0, 0, 0.3);
+            margin: 20px auto;
+            border: 3px solid rgba(255, 0, 0, 0.8);
+            z-index: 2;
+        }
+
+        .dragon-logo::before {
+            content: '龍';
+            font-size: 3rem;
+            font-weight: 900;
+            color: #ff0000;
+            text-shadow: 
+                0 0 10px rgba(255, 0, 0, 0.8),
+                0 0 20px rgba(255, 0, 0, 0.6),
+                2px 2px 4px rgba(0, 0, 0, 0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255, 0, 0, 0.8), 0 0 20px rgba(255, 0, 0, 0.6), 2px 2px 4px rgba(0, 0, 0, 0.8); }
+            to { text-shadow: 0 0 20px rgba(255, 0, 0, 1), 0 0 30px rgba(255, 0, 0, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.8); }
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 2;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            font-weight: 600;
+            color: #cccccc;
+            position: relative;
+            z-index: 2;
+        }
+
+        .quote {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(255, 0, 0, 0.15);
+            border-radius: 15px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #000000, #1a1a1a, #ff0000);
+            color: white;
+            padding: 25px;
+            margin: -40px -40px 30px -40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid #ff0000;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .form-section {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.03), rgba(255, 0, 0, 0.05));
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border-left: 6px solid #ff0000;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #000000;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title::before {
+            content: '🔥';
+            margin-right: 12px;
+            font-size: 1.3rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .input-full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #000000;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], input[type="email"], input[type="tel"], textarea, select {
+            width: 100%;
+            padding: 16px 18px;
+            border: 2px solid #cccccc;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: white;
+            color: #000000;
+            -webkit-appearance: none;
+            appearance: none;
+            -webkit-border-radius: 8px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #ff0000;
+            box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.2);
+            transform: translateY(-2px);
+            background: #fafafa;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 18px;
+            background: rgba(0, 0, 0, 0.02);
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #000000;
+            min-height: 50px;
+            cursor: pointer;
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            touch-action: manipulation;
+        }
+
+        .checkbox-item input[type="checkbox"], 
+        .checkbox-item input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            accent-color: #ff0000;
+            cursor: pointer;
+            position: relative;
+            z-index: 10;
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            margin: 0;
+            font-size: 1rem;
+            color: #000000;
+            text-transform: none;
+            letter-spacing: normal;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .checkbox-item.selected {
+            background: rgba(255, 0, 0, 0.1);
+            border-color: #ff0000;
+            box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.2);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: rgba(102, 126, 234, 0.1);
+            margin: 40px -40px -40px -40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            min-height: 50px;
+            touch-action: manipulation;
+            -webkit-appearance: none;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .page-counter {
+            background: rgba(102, 126, 234, 0.2);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #000000, #1a1a1a, #ff0000);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            text-align: center;
+            border: 2px solid #ff0000;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
+        }
+
+        .final-quote {
+            font-size: 1.6rem;
+            font-style: italic;
+            text-align: center;
+            color: #ff0000;
+            margin: 35px 0;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 15px;
+            border: 2px solid rgba(255, 0, 0, 0.2);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .download-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            align-items: center;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: rgba(37, 211, 102, 0.5) 0px 15px 40px;
+            transition: 0.3s;
+            transform: translateY(-3px) scale(1.05);
+            width: 100%;
+            max-width: 280px;
+            min-height: 55px;
+            touch-action: manipulation;
+            -webkit-appearance: none;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: rgba(37, 211, 102, 0.7) 0px 20px 50px;
+        }
+
+        .mensaje-estado {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            left: 20px;
+            max-width: 350px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            z-index: 1000;
+            transform: translateY(-100px);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .mensaje-estado.show {
+            transform: translateY(0);
+        }
+
+        .mensaje-estado.success {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            border-left: 5px solid #1e8449;
+        }
+
+        .mensaje-estado.error {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-left: 5px solid #a93226;
+        }
+
+        .mensaje-estado.processing {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-left: 5px solid #1f618d;
+        }
+
+        /* PDF STYLES */
+        .pdf-content {
+            display: none;
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.4;
+        }
+
+        .pdf-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #ff0000;
+            padding-bottom: 20px;
+        }
+
+        .pdf-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff0000;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .pdf-subtitle {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .pdf-section {
+            margin: 25px 0;
+            page-break-inside: avoid;
+        }
+
+        .pdf-section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff0000;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f8f8;
+            border-left: 5px solid #ff0000;
+            text-transform: uppercase;
+        }
+
+        .pdf-field {
+            margin: 10px 0;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .pdf-field-label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .pdf-field-value {
+            color: #666;
+            min-height: 20px;
+        }
+
+        .pdf-checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .pdf-checkbox-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+
+        .pdf-checkbox {
+            width: 12px;
+            height: 12px;
+            border: 1px solid #333;
+            margin-right: 8px;
+            display: inline-block;
+        }
+
+        .pdf-checkbox.checked {
+            background: #ff0000;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .container {
+                margin: 5px;
+                border-radius: 15px;
+                max-width: 95vw;
+            }
+            
+            .page {
+                padding: 20px 15px;
+            }
+            
+            .main-title {
+                font-size: 2.2rem;
+                line-height: 1.2;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+                line-height: 1.4;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+                line-height: 1.2;
+            }
+
+            .page-header {
+                margin: -20px -15px 20px -15px;
+                padding: 20px 15px;
+            }
+            
+            .input-row {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .navigation {
+                padding: 15px 10px;
+                margin: 20px -15px -20px -15px;
+                justify-content: space-between;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-btn {
+                padding: 12px 20px;
+                font-size: 14px;
+                width: 100%;
+                max-width: 200px;
+            }
+
+            .dragon-logo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .dragon-logo::before {
+                font-size: 2.5rem;
+            }
+
+            input[type="text"], 
+            input[type="email"], 
+            input[type="tel"], 
+            textarea, 
+            select {
+                font-size: 16px;
+                padding: 14px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Página 1: Portada -->
+        <div class="page page-1 active">
+            <div class="dragon-logo"></div>
+            <h1 class="main-title">SEBASTIÁN ARAYA</h1>
+            <p class="subtitle">PERSONAL TRAINER PROFESIONAL</p>
+            <div class="quote">
+                "Transforma tu cuerpo, transforma tu vida. Cada repetición es un paso hacia la mejor versión de ti mismo."
+            </div>
+        </div>
+
+        <!-- Página 2: Datos Personales -->
+        <div class="page">
+            <div class="page-header">
+                <h2 class="page-title">Datos Personales</h2>
+            </div>
+            
+            <div class="form-section">
+                <h3 class="section-title">Información Básica</h3>
+                <div class="input-row">
+                    <div>
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" required>
+                    </div>
+                    <div>
+                        <label for="edad">Edad *</label>
+                        <input type="text" id="edad" required>
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div>
+                        <label for="telefono">Teléfono *</label>
+                        <input type="tel" id="telefono" required>
+                    </div>
+                    <div>
+                        <label for="email">Email</label>
+                        <input type="email" id="email">
+                    </div>
+                </div>
+                <div class="input-full">
+                    <label for="direccion">Dirección</label>
+                    <input type="text" id="direccion">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="section-title">Información Física</h3>
+                <div class="input-row">
+                    <div>
+                        <label for="peso">Peso Actual (kg)</label>
+                        <input type="text" id="peso">
+                    </div>
+                    <div>
+                        <label for="altura">Altura (cm)</label>
+                        <input type="text" id="altura">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div>
+                        <label for="peso_objetivo">Peso Objetivo (kg)</label>
+                        <input type="text" id="peso_objetivo">
+                    </div>
+                    <div>
+                        <label for="porcentaje_grasa">% Grasa Corporal (si conoces)</label>
+                        <input type="text" id="porcentaje_grasa">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página 3: Objetivos -->
+        <div class="page">
+            <div class="page-header">
+                <h2 class="page-title">Objetivos y Motivación</h2>
+            </div>
+            
+            <div class="form-section">
+                <h3 class="section-title">¿Cuáles son tus objetivos principales?</h3>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="obj_perder_peso" name="objetivos">
+                        <label for="obj_perder_peso">Perder peso y reducir grasa corporal</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="obj_ganar_musculo" name="objetivos">
+                        <label for="obj_ganar_musculo">Ganar masa muscular</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="obj_tonificar" name="objetivos">
+                        <label for="obj_tonificar">Tonificar y definir</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="obj_resistencia" name="objetivos">
+                        <label for="obj_resistencia">Mejorar resistencia cardiovascular</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="obj_fuerza" name="objetivos">
+                        <label for="obj_fuerza">Aumentar fuerza</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="obj_flexibilidad" name="objetivos">
+                        <label for="obj_flexibilidad">Mejorar flexibilidad y movilidad</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="obj_salud" name="objetivos">
+                        <label for="obj_salud">Mejorar salud general</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="section-title">Motivación y Metas</h3>
+                <div class="input-group">
+                    <label for="motivacion">¿Qué te motiva a entrenar?</label>
+                    <textarea id="motivacion" placeholder="Describe tu principal motivación..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="plazo_objetivo">¿En qué plazo quieres alcanzar tus objetivos?</label>
+                    <select id="plazo_objetivo">
+                        <option value="">Selecciona un plazo</option>
+                        <option value="1-3 meses">1-3 meses</option>
+                        <option value="3-6 meses">3-6 meses</option>
+                        <option value="6-12 meses">6-12 meses</option>
+                        <option value="Más de 1 año">Más de 1 año</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página 4: Experiencia y Actividad Física -->
+        <div class="page">
+            <div class="page-header">
+                <h2 class="page-title">Experiencia Deportiva</h2>
+            </div>
+            
+            <div class="form-section">
+                <h3 class="section-title">Nivel de Experiencia</h3>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="radio" id="exp_principiante" name="experiencia">
+                        <label for="exp_principiante">Principiante (poca o ninguna experiencia)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="radio" id="exp_intermedio" name="experiencia">
+                        <label for="exp_intermedio">Intermedio (entreno regularmente)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="radio" id="exp_avanzado" name="experiencia">
+                        <label for="exp_avanzado">Avanzado (amplia experiencia en gimnasio)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="section-title">Actividad Física Actual</h3>
+                <div class="input-group">
+                    <label for="frecuencia_actual">¿Con qué frecuencia entrenas actualmente?</label>
+                    <select id="frecuencia_actual">
+                        <option value="">Selecciona</option>
+                        <option value="No entreno">No entreno actualmente</option>
+                        <option value="1-2 veces por semana">1-2 veces por semana</option>
+                        <option value="3-4 veces por semana">3-4 veces por semana</option>
+                        <option value="5-6 veces por semana">5-6 veces por semana</option>
+                        <option value="Todos los días">Todos los días</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="actividades_favoritas">¿Qué actividades físicas disfrutas más?</label>
+                    <textarea id="actividades_favoritas" placeholder="Ej: Correr, pesas, natación, yoga, etc."></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="experiencia_deportiva">Experiencia deportiva previa</label>
+                    <textarea id="experiencia_deportiva" placeholder="Menciona deportes practicados, logros, etc."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página 5: Salud e Historia Médica -->
+        <div class="page">
+            <div class="page-header">
+                <h2 class="page-title">Salud e Historia Médica</h2>
+            </div>
+            
+            <div class="form-section">
+                <h3 class="section-title">Estado de Salud General</h3>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="salud_lesiones" name="salud">
+                        <label for="salud_lesiones">Tengo lesiones actuales o recientes</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="salud_medicamentos" name="salud">
+                        <label for="salud_medicamentos">Tomo medicamentos regularmente</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="salud_problemas_cardiacos" name="salud">
+                        <label for="salud_problemas_cardiacos">Tengo problemas cardíacos</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="salud_presion_arterial" name="salud">
+                        <label for="salud_presion_arterial">Problemas de presión arterial</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="salud_diabetes" name="salud">
+                        <label for="salud_diabetes">Diabetes</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="salud_problemas_respiratorios" name="salud">
+                        <label for="salud_problemas_respiratorios">Problemas respiratorios (asma, etc.)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="salud_problemas_espalda" name="salud">
+                        <label for="salud_problemas_espalda">Problemas de espalda o columna</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="salud_ninguno" name="salud">
+                        <label for="salud_ninguno">Ninguno de los anteriores</label>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="detalles_salud">Detalles adicionales sobre tu salud (opcional)</label>
+                    <textarea id="detalles_salud" placeholder="Describe cualquier condición médica, lesión o limitación que debamos considerar..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="section-title">Hábitos y Estilo de Vida</h3>
+                <div class="input-row">
+                    <div>
+                        <label for="horas_sueno">Horas de sueño promedio</label>
+                        <select id="horas_sueno">
+                            <option value="">Selecciona</option>
+                            <option value="Menos de 5">Menos de 5 horas</option>
+                            <option value="5-6">5-6 horas</option>
+                            <option value="7-8">7-8 horas</option>
+                            <option value="Más de 8">Más de 8 horas</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="nivel_estres">Nivel de estrés diario</label>
+                        <select id="nivel_estres">
+                            <option value="">Selecciona</option>
+                            <option value="Bajo">Bajo</option>
+                            <option value="Medio">Medio</option>
+                            <option value="Alto">Alto</option>
+                            <option value="Muy alto">Muy alto</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div>
+                        <label for="consume_alcohol">Consumo de alcohol</label>
+                        <select id="consume_alcohol">
+                            <option value="">Selecciona</option>
+                            <option value="No consumo">No consumo</option>
+                            <option value="Ocasional">Ocasional (fines de semana)</option>
+                            <option value="Regular">Regular (varias veces por semana)</option>
+                            <option value="Diario">Diario</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="fuma">¿Fumas?</label>
+                        <select id="fuma">
+                            <option value="">Selecciona</option>
+                            <option value="No">No</option>
+                            <option value="Ocasionalmente">Ocasionalmente</option>
+                            <option value="Regular">Regularmente</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página 6: Disponibilidad y Preferencias -->
+        <div class="page">
+            <div class="page-header">
+                <h2 class="page-title">Disponibilidad y Preferencias</h2>
+            </div>
+            
+            <div class="form-section">
+                <h3 class="section-title">Horarios Disponibles</h3>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="horario_manana" name="horarios">
+                        <label for="horario_manana">Mañana (6:00 - 12:00)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="horario_tarde" name="horarios">
+                        <label for="horario_tarde">Tarde (12:00 - 18:00)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="horario_noche" name="horarios">
+                        <label for="horario_noche">Noche (18:00 - 22:00)</label>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="dias_disponibles">¿Qué días de la semana prefieres entrenar?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dia_lunes" name="dias">
+                            <label for="dia_lunes">Lunes</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dia_martes" name="dias">
+                            <label for="dia_martes">Martes</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dia_miercoles" name="dias">
+                            <label for="dia_miercoles">Miércoles</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dia_jueves" name="dias">
+                            <label for="dia_jueves">Jueves</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dia_viernes" name="dias">
+                            <label for="dia_viernes">Viernes</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dia_sabado" name="dias">
+                            <label for="dia_sabado">Sábado</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dia_domingo" name="dias">
+                            <label for="dia_domingo">Domingo</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="section-title">Preferencias de Entrenamiento</h3>
+                <div class="input-group">
+                    <label for="duracion_sesion">Duración preferida por sesión</label>
+                    <select id="duracion_sesion">
+                        <option value="">Selecciona</option>
+                        <option value="30-45 minutos">30-45 minutos</option>
+                        <option value="45-60 minutos">45-60 minutos</option>
+                        <option value="60-90 minutos">60-90 minutos</option>
+                        <option value="Más de 90 minutos">Más de 90 minutos</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="tipo_entrenamiento">Tipo de entrenamiento preferido</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="tipo_pesas" name="tipo_entrenamiento">
+                            <label for="tipo_pesas">Entrenamiento con pesas</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="tipo_cardio" name="tipo_entrenamiento">
+                            <label for="tipo_cardio">Ejercicio cardiovascular</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="tipo_funcional" name="tipo_entrenamiento">
+                            <label for="tipo_funcional">Entrenamiento funcional</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="tipo_hiit" name="tipo_entrenamiento">
+                            <label for="tipo_hiit">HIIT (Alta intensidad)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="tipo_yoga" name="tipo_entrenamiento">
+                            <label for="tipo_yoga">Yoga/Pilates</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="tipo_deportes" name="tipo_entrenamiento">
+                            <label for="tipo_deportes">Deportes específicos</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="lugar_entrenamiento">¿Dónde prefieres entrenar?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="radio" id="lugar_gimnasio" name="lugar_entrenamiento">
+                            <label for="lugar_gimnasio">Gimnasio</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="lugar_casa" name="lugar_entrenamiento">
+                            <label for="lugar_casa">En casa</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="lugar_parque" name="lugar_entrenamiento">
+                            <label for="lugar_parque">Al aire libre (parque, playa)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="lugar_mixto" name="lugar_entrenamiento">
+                            <label for="lugar_mixto">Mixto (varía según el día)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página 7: Alimentación -->
+        <div class="page">
+            <div class="page-header">
+                <h2 class="page-title">Alimentación y Nutrición</h2>
+            </div>
+            
+            <div class="form-section">
+                <h3 class="section-title">Hábitos Alimenticios</h3>
+                <div class="input-group">
+                    <label for="comidas_dia">¿Cuántas comidas haces al día?</label>
+                    <select id="comidas_dia">
+                        <option value="">Selecciona</option>
+                        <option value="2 comidas">2 comidas</option>
+                        <option value="3 comidas">3 comidas</option>
+                        <option value="4 comidas">4 comidas</option>
+                        <option value="5 o más">5 o más comidas</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="tipo_dieta">¿Sigues algún tipo de dieta específica?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dieta_ninguna" name="dieta">
+                            <label for="dieta_ninguna">Ninguna dieta específica</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dieta_vegetariana" name="dieta">
+                            <label for="dieta_vegetariana">Vegetariana</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dieta_vegana" name="dieta">
+                            <label for="dieta_vegana">Vegana</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dieta_keto" name="dieta">
+                            <label for="dieta_keto">Ketogénica</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dieta_paleo" name="dieta">
+                            <label for="dieta_paleo">Paleo</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dieta_mediterranea" name="dieta">
+                            <label for="dieta_mediterranea">Mediterránea</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dieta_otra" name="dieta">
+                            <label for="dieta_otra">Otra (especificar en comentarios)</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="alergias_intolerancias">Alergias o intolerancias alimentarias</label>
+                    <textarea id="alergias_intolerancias" placeholder="Menciona cualquier alergia o intolerancia (gluten, lactosa, etc.)"></textarea>
+                </div>
+                
+                <div class="input-group">
+                    <label for="consumo_agua">¿Cuánta agua consumes al día aproximadamente?</label>
+                    <select id="consumo_agua">
+                        <option value="">Selecciona</option>
+                        <option value="Menos de 1 litro">Menos de 1 litro</option>
+                        <option value="1-2 litros">1-2 litros</option>
+                        <option value="2-3 litros">2-3 litros</option>
+                        <option value="Más de 3 litros">Más de 3 litros</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="section-title">Suplementación</h3>
+                <div class="input-group">
+                    <label for="suplementos">¿Tomas algún suplemento actualmente?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="sup_ninguno" name="suplementos">
+                            <label for="sup_ninguno">No tomo suplementos</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="sup_proteina" name="suplementos">
+                            <label for="sup_proteina">Proteína en polvo</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="sup_creatina" name="suplementos">
+                            <label for="sup_creatina">Creatina</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="sup_vitaminas" name="suplementos">
+                            <label for="sup_vitaminas">Multivitamínicos</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="sup_omega3" name="suplementos">
+                            <label for="sup_omega3">Omega 3</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="sup_otros" name="suplementos">
+                            <label for="sup_otros">Otros (especificar en comentarios)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página 8: Información Adicional -->
+        <div class="page">
+            <div class="page-header">
+                <h2 class="page-title">Información Adicional</h2>
+            </div>
+            
+            <div class="form-section">
+                <h3 class="section-title">Expectativas y Comunicación</h3>
+                <div class="input-group">
+                    <label for="experiencia_entrenador">¿Has trabajado con un entrenador personal antes?</label>
+                    <select id="experiencia_entrenador">
+                        <option value="">Selecciona</option>
+                        <option value="Nunca">Nunca he trabajado con un entrenador</option>
+                        <option value="Pocas veces">Pocas veces</option>
+                        <option value="Regularmente">He trabajado regularmente con entrenadores</option>
+                        <option value="Mucha experiencia">Tengo mucha experiencia con entrenadores</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="que_esperas">¿Qué esperas de mí como tu entrenador personal?</label>
+                    <textarea id="que_esperas" placeholder="Describe tus expectativas, qué tipo de apoyo necesitas, etc."></textarea>
+                </div>
+                
+                <div class="input-group">
+                    <label for="como_supiste">¿Cómo supiste de mis servicios?</label>
+                    <select id="como_supiste">
+                        <option value="">Selecciona</option>
+                        <option value="Redes sociales">Redes sociales (Instagram, Facebook)</option>
+                        <option value="Recomendación">Recomendación de un amigo/conocido</option>
+                        <option value="Google/Internet">Google u otra búsqueda en internet</option>
+                        <option value="Gimnasio">Te vi en el gimnasio</option>
+                        <option value="Evento/Charla">Evento o charla</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="section-title">Comentarios Adicionales</h3>
+                <div class="input-group">
+                    <label for="comentarios">¿Hay algo más que quieras contarme?</label>
+                    <textarea id="comentarios" placeholder="Cualquier información adicional que consideres importante para tu entrenamiento..."></textarea>
+                </div>
+                
+                <div class="input-group">
+                    <label for="motivacion_extra">¿Qué te motiva más durante el entrenamiento?</label>
+                    <textarea id="motivacion_extra" placeholder="Ej: música motivadora, retos, seguimiento de progreso, etc."></textarea>
+                </div>
+            </div>
+
+            <div class="contact-info">
+                <h3>📞 CONTACTO</h3>
+                <p><strong>Sebastián Araya - Personal Trainer</strong></p>
+                <p>📱 WhatsApp: +56 9 8912 2019</p>
+                <p>📧 Email: sebastian@personaltrainer.cl</p>
+                <p>🏃‍♂️ ¡Transformemos tu vida juntos!</p>
+            </div>
+
+            <div class="final-quote">
+                "El éxito no se mide por lo que logras, sino por los obstáculos que superas para lograrlo"
+            </div>
+
+            <div class="download-buttons">
+                <button class="download-btn" onclick="enviarAWhatsApp()">
+                    📱 ENVIAR FORMULARIO A WHATSAPP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="cambiarPagina(-1)">← ANTERIOR</button>
+        <span class="page-counter">
+            Página <span id="pageNumber">1</span> de 8
+        </span>
+        <button class="nav-btn" id="nextBtn" onclick="cambiarPagina(1)">SIGUIENTE →</button>
+    </div>
+
+    <!-- Contenido para PDF (oculto) -->
+    <div class="pdf-content" id="pdfContent">
+        <div class="pdf-header">
+            <div class="pdf-title">SEBASTIÁN ARAYA - PERSONAL TRAINER</div>
+            <div class="pdf-subtitle">Formulario de Evaluación Inicial</div>
+            <div class="pdf-subtitle">Fecha: <span id="pdfFecha"></span></div>
+        </div>
+        <!-- El contenido del PDF se generará dinámicamente -->
+    </div>
+
+    <!-- Mensajes de estado -->
+    <div class="mensaje-estado" id="mensajeEstado"></div>
+
+    <script>
+        let paginaActual = 1;
+        const totalPaginas = 8;
+
+        // Mostrar página específica
+        function mostrarPagina(numero) {
+            const paginas = document.querySelectorAll('.page');
+            paginas.forEach((pagina, index) => {
+                pagina.classList.toggle('active', index + 1 === numero);
+            });
+            
+            document.getElementById('pageNumber').textContent = numero;
+            
+            // Controlar botones de navegación
+            document.getElementById('prevBtn').disabled = numero === 1;
+            document.getElementById('nextBtn').disabled = numero === totalPaginas;
+            
+            // Si estamos en la última página, cambiar el texto del botón
+            if (numero === totalPaginas) {
+                document.getElementById('nextBtn').style.display = 'none';
+            } else {
+                document.getElementById('nextBtn').style.display = 'block';
+            }
+        }
+
+        // Cambiar página
+        function cambiarPagina(direccion) {
+            const nuevaPagina = paginaActual + direccion;
+            if (nuevaPagina >= 1 && nuevaPagina <= totalPaginas) {
+                paginaActual = nuevaPagina;
+                mostrarPagina(paginaActual);
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Función para mostrar mensajes
+        function mostrarMensaje(mensaje, tipo) {
+            const mensajeDiv = document.getElementById('mensajeEstado');
+            mensajeDiv.textContent = mensaje;
+            mensajeDiv.className = `mensaje-estado ${tipo} show`;
+            
+            setTimeout(() => {
+                mensajeDiv.classList.remove('show');
+            }, 4000);
+        }
+
+        // Recopilar todos los datos del formulario
+        function recopilarDatos() {
+            const datos = {};
+            
+            // Datos de texto
+            const camposTexto = [
+                'nombre', 'edad', 'telefono', 'email', 'direccion', 
+                'peso', 'altura', 'peso_objetivo', 'porcentaje_grasa',
+                'motivacion', 'plazo_objetivo', 'frecuencia_actual',
+                'actividades_favoritas', 'experiencia_deportiva',
+                'detalles_salud', 'horas_sueno', 'nivel_estres',
+                'consume_alcohol', 'fuma', 'duracion_sesion',
+                'comidas_dia', 'alergias_intolerancias', 'consumo_agua',
+                'experiencia_entrenador', 'que_esperas', 'como_supiste',
+                'comentarios', 'motivacion_extra'
+            ];
+            
+            camposTexto.forEach(campo => {
+                const elemento = document.getElementById(campo);
+                if (elemento) {
+                    datos[campo] = elemento.value || '';
+                }
+            });
+            
+            // Datos de checkboxes múltiples
+            const gruposCheckbox = [
+                'objetivos', 'salud', 'horarios', 'dias', 'tipo_entrenamiento',
+                'dieta', 'suplementos'
+            ];
+            
+            gruposCheckbox.forEach(grupo => {
+                const checkboxes = document.querySelectorAll(`input[name="${grupo}"]:checked`);
+                datos[grupo] = Array.from(checkboxes).map(cb => {
+                    const label = document.querySelector(`label[for="${cb.id}"]`);
+                    return label ? label.textContent.trim() : cb.value;
+                });
+            });
+            
+            // Datos de radio buttons
+            const gruposRadio = ['experiencia', 'lugar_entrenamiento'];
+            gruposRadio.forEach(grupo => {
+                const radio = document.querySelector(`input[name="${grupo}"]:checked`);
+                if (radio) {
+                    const label = document.querySelector(`label[for="${radio.id}"]`);
+                    datos[grupo] = label ? label.textContent.trim() : radio.value;
+                } else {
+                    datos[grupo] = '';
+                }
+            });
+            
+            return datos;
+        }
+
+        // Generar contenido del PDF
+        function generarContenidoPDF(datos) {
+            const fecha = new Date().toLocaleDateString('es-CL');
+            document.getElementById('pdfFecha').textContent = fecha;
+            
+            let contenidoHTML = `
+                <div class="pdf-header">
+                    <div class="pdf-title">SEBASTIÁN ARAYA - PERSONAL TRAINER</div>
+                    <div class="pdf-subtitle">Formulario de Evaluación Inicial</div>
+                    <div class="pdf-subtitle">Cliente: ${datos.nombre || 'N/A'} - Fecha: ${fecha}</div>
+                </div>
+                
+                <div class="pdf-section">
+                    <div class="pdf-section-title">DATOS PERSONALES</div>
+                    <div class="pdf-field"><div class="pdf-field-label">Nombre:</div><div class="pdf-field-value">${datos.nombre || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Edad:</div><div class="pdf-field-value">${datos.edad || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Teléfono:</div><div class="pdf-field-value">${datos.telefono || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Email:</div><div class="pdf-field-value">${datos.email || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Dirección:</div><div class="pdf-field-value">${datos.direccion || 'N/A'}</div></div>
+                </div>
+                
+                <div class="pdf-section">
+                    <div class="pdf-section-title">INFORMACIÓN FÍSICA</div>
+                    <div class="pdf-field"><div class="pdf-field-label">Peso Actual:</div><div class="pdf-field-value">${datos.peso || 'N/A'} kg</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Altura:</div><div class="pdf-field-value">${datos.altura || 'N/A'} cm</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Peso Objetivo:</div><div class="pdf-field-value">${datos.peso_objetivo || 'N/A'} kg</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">% Grasa Corporal:</div><div class="pdf-field-value">${datos.porcentaje_grasa || 'N/A'}</div></div>
+                </div>
+                
+                <div class="pdf-section">
+                    <div class="pdf-section-title">OBJETIVOS</div>
+                    <div class="pdf-field"><div class="pdf-field-label">Objetivos Principales:</div><div class="pdf-field-value">${datos.objetivos ? datos.objetivos.join(', ') : 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Motivación:</div><div class="pdf-field-value">${datos.motivacion || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Plazo:</div><div class="pdf-field-value">${datos.plazo_objetivo || 'N/A'}</div></div>
+                </div>
+                
+                <div class="pdf-section">
+                    <div class="pdf-section-title">EXPERIENCIA DEPORTIVA</div>
+                    <div class="pdf-field"><div class="pdf-field-label">Nivel de Experiencia:</div><div class="pdf-field-value">${datos.experiencia || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Frecuencia Actual:</div><div class="pdf-field-value">${datos.frecuencia_actual || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Actividades Favoritas:</div><div class="pdf-field-value">${datos.actividades_favoritas || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Experiencia Previa:</div><div class="pdf-field-value">${datos.experiencia_deportiva || 'N/A'}</div></div>
+                </div>
+                
+                <div class="pdf-section">
+                    <div class="pdf-section-title">SALUD</div>
+                    <div class="pdf-field"><div class="pdf-field-label">Condiciones de Salud:</div><div class="pdf-field-value">${datos.salud ? datos.salud.join(', ') : 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Detalles de Salud:</div><div class="pdf-field-value">${datos.detalles_salud || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Horas de Sueño:</div><div class="pdf-field-value">${datos.horas_sueno || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Nivel de Estrés:</div><div class="pdf-field-value">${datos.nivel_estres || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Consume Alcohol:</div><div class="pdf-field-value">${datos.consume_alcohol || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Fuma:</div><div class="pdf-field-value">${datos.fuma || 'N/A'}</div></div>
+                </div>
+                
+                <div class="pdf-section">
+                    <div class="pdf-section-title">DISPONIBILIDAD</div>
+                    <div class="pdf-field"><div class="pdf-field-label">Horarios Disponibles:</div><div class="pdf-field-value">${datos.horarios ? datos.horarios.join(', ') : 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Días de la Semana:</div><div class="pdf-field-value">${datos.dias ? datos.dias.join(', ') : 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Duración por Sesión:</div><div class="pdf-field-value">${datos.duracion_sesion || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Tipo de Entrenamiento:</div><div class="pdf-field-value">${datos.tipo_entrenamiento ? datos.tipo_entrenamiento.join(', ') : 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Lugar de Entrenamiento:</div><div class="pdf-field-value">${datos.lugar_entrenamiento || 'N/A'}</div></div>
+                </div>
+                
+                <div class="pdf-section">
+                    <div class="pdf-section-title">ALIMENTACIÓN</div>
+                    <div class="pdf-field"><div class="pdf-field-label">Comidas por Día:</div><div class="pdf-field-value">${datos.comidas_dia || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Tipo de Dieta:</div><div class="pdf-field-value">${datos.dieta ? datos.dieta.join(', ') : 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Alergias/Intolerancias:</div><div class="pdf-field-value">${datos.alergias_intolerancias || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Consumo de Agua:</div><div class="pdf-field-value">${datos.consumo_agua || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Suplementos:</div><div class="pdf-field-value">${datos.suplementos ? datos.suplementos.join(', ') : 'N/A'}</div></div>
+                </div>
+                
+                <div class="pdf-section">
+                    <div class="pdf-section-title">INFORMACIÓN ADICIONAL</div>
+                    <div class="pdf-field"><div class="pdf-field-label">Experiencia con Entrenadores:</div><div class="pdf-field-value">${datos.experiencia_entrenador || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Expectativas:</div><div class="pdf-field-value">${datos.que_esperas || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Cómo nos Conoció:</div><div class="pdf-field-value">${datos.como_supiste || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Comentarios:</div><div class="pdf-field-value">${datos.comentarios || 'N/A'}</div></div>
+                    <div class="pdf-field"><div class="pdf-field-label">Motivación Extra:</div><div class="pdf-field-value">${datos.motivacion_extra || 'N/A'}</div></div>
+                </div>
+                
+                <div style="margin-top: 40px; text-align: center; border-top: 2px solid #ff0000; padding-top: 20px;">
+                    <div style="font-weight: bold; color: #ff0000; font-size: 18px;">SEBASTIÁN ARAYA - PERSONAL TRAINER</div>
+                    <div style="margin: 10px 0;">📱 WhatsApp: +56 9 8912 2019</div>
+                    <div style="margin: 10px 0;">📧 Email: sebastian@personaltrainer.cl</div>
+                    <div style="font-style: italic; color: #666; margin-top: 15px;">
+                        "Transforma tu cuerpo, transforma tu vida"
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('pdfContent').innerHTML = contenidoHTML;
+        }
+
+        // Generar PDF
+        async function generarPDF(datos) {
+            try {
+                mostrarMensaje('⏳ Generando PDF...', 'processing');
+                
+                generarContenidoPDF(datos);
+                
+                const elemento = document.getElementById('pdfContent');
+                elemento.style.display = 'block';
+                
+                const opciones = {
+                    margin: 0.5,
+                    filename: `Formulario_${datos.nombre || 'Cliente'}_${new Date().toISOString().split('T')[0]}.pdf`,
+                    image: { type: 'jpeg', quality: 0.95 },
+                    html2canvas: { 
+                        scale: 2,
+                        useCORS: true,
+                        letterRendering: true,
+                        allowTaint: true
+                    },
+                    jsPDF: { 
+                        unit: 'in', 
+                        format: 'a4', 
+                        orientation: 'portrait' 
+                    }
+                };
+                
+                const pdf = await html2pdf().set(opciones).from(elemento).toPdf().get('pdf');
+                const pdfBlob = pdf.output('blob');
+                
+                elemento.style.display = 'none';
+                
+                return pdfBlob;
+                
+            } catch (error) {
+                console.error('Error al generar PDF:', error);
+                mostrarMensaje('❌ Error al generar el PDF', 'error');
+                throw error;
+            }
+        }
+
+        // Validar campos obligatorios
+        function validarFormulario(datos) {
+            const camposObligatorios = ['nombre', 'edad', 'telefono'];
+            const camposFaltantes = [];
+            
+            camposObligatorios.forEach(campo => {
+                if (!datos[campo] || datos[campo].trim() === '') {
+                    camposFaltantes.push(campo);
+                }
+            });
+            
+            return camposFaltantes;
+        }
+
+        // Enviar a WhatsApp
+        async function enviarAWhatsApp() {
+            try {
+                const datos = recopilarDatos();
+                
+                // Validar campos obligatorios
+                const camposFaltantes = validarFormulario(datos);
+                if (camposFaltantes.length > 0) {
+                    mostrarMensaje('❌ Por favor completa los campos: Nombre, Edad y Teléfono', 'error');
+                    // Ir a la primera página para completar datos
+                    paginaActual = 2;
+                    mostrarPagina(paginaActual);
+                    return;
+                }
+                
+                mostrarMensaje('📄 Preparando formulario...', 'processing');
+                
+                // Generar mensaje de texto para WhatsApp
+                const mensaje = generarMensajeWhatsApp(datos);
+                
+                // Generar PDF
+                const pdfBlob = await generarPDF(datos);
+                
+                // Crear mensaje final
+                const mensajeFinal = `🏋️‍♂️ *FORMULARIO DE EVALUACIÓN - SEBASTIÁN ARAYA PT*\n\n` +
+                    `👤 *Cliente:* ${datos.nombre}\n` +
+                    `📅 *Fecha:* ${new Date().toLocaleDateString('es-CL')}\n\n` +
+                    `¡Hola Sebastián! Te envío mi formulario de evaluación inicial completado.\n\n` +
+                    `📋 *Resumen rápido:*\n` +
+                    `• Edad: ${datos.edad} años\n` +
+                    `• Teléfono: ${datos.telefono}\n` +
+                    `• Objetivos: ${datos.objetivos ? datos.objetivos.slice(0,2).join(', ') : 'Ver formulario completo'}\n` +
+                    `• Experiencia: ${datos.experiencia || 'Ver formulario'}\n` +
+                    `• Disponibilidad: ${datos.horarios ? datos.horarios.join(', ') : 'Ver formulario'}\n\n` +
+                    `📎 *El formulario completo está en el PDF adjunto.*\n\n` +
+                    `¡Espero trabajar contigo pronto! 💪`;
+                
+                // Codificar mensaje para URL
+                const mensajeCodificado = encodeURIComponent(mensajeFinal);
+                
+                // URL de WhatsApp
+                const numeroWhatsApp = "56989122019";
+                const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${mensajeCodificado}`;
+                
+                mostrarMensaje('✅ ¡Formulario listo! Redirigiendo a WhatsApp...', 'success');
+                
+                // Crear un enlace temporal para descargar el PDF
+                const urlPDF = URL.createObjectURL(pdfBlob);
+                const enlaceDescarga = document.createElement('a');
+                enlaceDescarga.href = urlPDF;
+                enlaceDescarga.download = `Formulario_${datos.nombre || 'Cliente'}_${new Date().toISOString().split('T')[0]}.pdf`;
+                
+                // Mostrar instrucciones al usuario
+                setTimeout(() => {
+                    const continuar = confirm(
+                        "📱 INSTRUCCIONES:\n\n" +
+                        "1. Se abrirá WhatsApp con tu mensaje\n" +
+                        "2. Después descarga el PDF desde el botón que aparecerá\n" +
+                        "3. Adjunta el PDF en WhatsApp\n" +
+                        "4. ¡Envía el mensaje!\n\n" +
+                        "¿Continuar?"
+                    );
+                    
+                    if (continuar) {
+                        // Abrir WhatsApp
+                        window.open(urlWhatsApp, '_blank');
+                        
+                        // Mostrar botón de descarga del PDF
+                        setTimeout(() => {
+                            mostrarBotonDescargaPDF(enlaceDescarga);
+                        }, 1000);
+                    }
+                }, 1000);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                mostrarMensaje('❌ Error al procesar el formulario. Inténtalo de nuevo.', 'error');
+            }
+        }
+
+        // Mostrar botón de descarga del PDF
+        function mostrarBotonDescargaPDF(enlaceDescarga) {
+            // Crear overlay
+            const overlay = document.createElement('div');
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+                backdrop-filter: blur(5px);
+            `;
+            
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                background: white;
+                padding: 30px;
+                border-radius: 15px;
+                text-align: center;
+                max-width: 400px;
+                margin: 20px;
+                box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            `;
+            
+            modal.innerHTML = `
+                <h3 style="color: #ff0000; margin-bottom: 20px;">📎 Descargar PDF</h3>
+                <p style="margin-bottom: 25px; line-height: 1.6;">
+                    Ahora descarga el PDF y adjúntalo en WhatsApp junto con tu mensaje.
+                </p>
+                <button onclick="descargarPDF()" style="
+                    background: linear-gradient(135deg, #ff0000, #8b0000);
+                    color: white;
+                    border: none;
+                    padding: 15px 30px;
+                    border-radius: 25px;
+                    cursor: pointer;
+                    font-weight: bold;
+                    margin: 10px;
+                    font-size: 16px;
+                ">📄 DESCARGAR PDF</button>
+                <br>
+                <button onclick="cerrarModal()" style="
+                    background: #ccc;
+                    color: #666;
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: 15px;
+                    cursor: pointer;
+                    margin-top: 15px;
+                ">Cerrar</button>
+            `;
+            
+            overlay.appendChild(modal);
+            document.body.appendChild(overlay);
+            
+            // Funciones del modal
+            window.descargarPDF = function() {
+                enlaceDescarga.click();
+                mostrarMensaje('✅ ¡PDF descargado! Ahora adjúntalo en WhatsApp', 'success');
+                cerrarModal();
+            };
+            
+            window.cerrarModal = function() {
+                document.body.removeChild(overlay);
+                delete window.descargarPDF;
+                delete window.cerrarModal;
+            };
+        }
+
+        // Generar mensaje de WhatsApp (como respaldo)
+        function generarMensajeWhatsApp(datos) {
+            return `🏋️‍♂️ *FORMULARIO DE EVALUACIÓN - SEBASTIÁN ARAYA PT*\n\n` +
+                   `👤 *DATOS PERSONALES*\n` +
+                   `• Nombre: ${datos.nombre || 'N/A'}\n` +
+                   `• Edad: ${datos.edad || 'N/A'} años\n` +
+                   `• Teléfono: ${datos.telefono || 'N/A'}\n` +
+                   `• Email: ${datos.email || 'N/A'}\n\n` +
+                   `🎯 *OBJETIVOS*\n` +
+                   `• ${datos.objetivos ? datos.objetivos.join('\n• ') : 'N/A'}\n\n` +
+                   `💪 *EXPERIENCIA*\n` +
+                   `• Nivel: ${datos.experiencia || 'N/A'}\n` +
+                   `• Frecuencia actual: ${datos.frecuencia_actual || 'N/A'}\n\n` +
+                   `⏰ *DISPONIBILIDAD*\n` +
+                   `• Horarios: ${datos.horarios ? datos.horarios.join(', ') : 'N/A'}\n` +
+                   `• Días: ${datos.dias ? datos.dias.join(', ') : 'N/A'}\n\n` +
+                   `📋 *Ver PDF adjunto para información completa*`;
+        }
+
+        // Event listeners para checkboxes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar
+            mostrarPagina(1);
+            
+            // Event listeners para navegación con teclado
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft' && paginaActual > 1) {
+                    cambiarPagina(-1);
+                } else if (e.key === 'ArrowRight' && paginaActual < totalPaginas) {
+                    cambiarPagina(1);
+                }
+            });
+            
+            // Hacer checkboxes más interactivos
+            document.querySelectorAll('.checkbox-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    if (e.target.type !== 'checkbox' && e.target.type !== 'radio') {
+                        const input = this.querySelector('input[type="checkbox"], input[type="radio"]');
+                        if (input) {
+                            if (input.type === 'radio') {
+                                // Para radio buttons, desmarcar otros del mismo grupo
+                                const grupo = input.name;
+                                document.querySelectorAll(`input[name="${grupo}"]`).forEach(radio => {
+                                    radio.closest('.checkbox-item').classList.remove('selected');
+                                });
+                            }
+                            input.checked = !input.checked;
+                            this.classList.toggle('selected', input.checked);
+                        }
+                    }
+                });
+            });
+            
+            // Event listeners para cuando se marcan checkboxes/radios directamente
+            document.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(input => {
+                input.addEventListener('change', function() {
+                    const item = this.closest('.checkbox-item');
+                    if (this.type === 'radio') {
+                        // Para radio buttons, desmarcar otros del mismo grupo
+                        const grupo = this.name;
+                        document.querySelectorAll(`input[name="${grupo}"]`).forEach(radio => {
+                            radio.closest('.checkbox-item').classList.remove('selected');
+                        });
+                    }
+                    item.classList.toggle('selected', this.checked);
+                });
+            });
+        });
+        
+        // Prevenir zoom en iOS
+        document.addEventListener('touchstart', function(e) {
+            if (e.touches.length > 1) {
+                e.preventDefault();
+            }
+        });
+        
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(e) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                e.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
